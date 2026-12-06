@@ -1,0 +1,494 @@
+<div id="imbabura-infografia">
+<style>
+:root{
+  --marron:#593B32;
+  --terracota:#B85C38;
+  --ocre:#D99A54;
+  --beige:#E8D5BC;
+  --crema:#FAF5ED;
+}
+
+#imbabura-infografia{
+  font-family: Arial, Helvetica, sans-serif;
+  background:var(--crema);
+  color:var(--marron);
+  max-width:850px;
+  margin:auto;
+  border:4px solid var(--terracota);
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.inf-header{
+  text-align:center;
+  padding:30px 20px;
+  border-bottom:3px solid var(--terracota);
+}
+
+.inf-header h1{
+  margin:0;
+  font-size:2.2rem;
+}
+
+.inf-header p{
+  margin-top:8px;
+  color:var(--terracota);
+  font-weight:bold;
+}
+
+.section{
+  padding:28px 20px;
+}
+
+.section h2{
+  margin-top:0;
+  color:var(--terracota);
+  font-size:1.4rem;
+}
+
+.highlight{
+  text-align:center;
+  font-size:2.5rem;
+  font-weight:bold;
+  color:var(--terracota);
+}
+
+.chart-bars{
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  gap:50px;
+  height:250px;
+  margin:25px 0;
+}
+
+.bar-group{
+  text-align:center;
+}
+
+.bar{
+  width:90px;
+  border-radius:10px 10px 0 0;
+  position:relative;
+}
+
+.bar span{
+  position:absolute;
+  top:-28px;
+  left:50%;
+  transform:translateX(-50%);
+  font-weight:bold;
+}
+
+.bar2025{
+  background:var(--ocre);
+  height:154px;
+}
+
+.bar2026{
+  background:var(--terracota);
+  height:250px;
+}
+
+.plus-btn,
+.icon-btn,
+.data-btn,
+.close-btn{
+  cursor:pointer;
+  border:none;
+  transition:.3s;
+}
+
+.plus-btn{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  background:var(--terracota);
+  color:white;
+  font-size:24px;
+}
+
+.plus-btn:hover,
+.icon-btn:hover,
+.data-btn:hover{
+  transform:scale(1.05);
+}
+
+.hidden-data{
+  display:none;
+  margin-top:18px;
+  background:var(--beige);
+  padding:15px;
+  border-radius:10px;
+}
+
+.icons-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.icon-btn{
+  background:white;
+  border:2px solid var(--terracota);
+  border-radius:12px;
+  padding:18px;
+}
+
+.icon{
+  font-size:2rem;
+}
+
+.big-number{
+  font-size:1.8rem;
+  font-weight:bold;
+  color:var(--terracota);
+}
+
+.compare{
+  display:none;
+  margin-top:10px;
+  font-size:.9rem;
+}
+
+.canton-chart{
+  display:flex;
+  justify-content:space-around;
+  align-items:flex-end;
+  gap:18px;
+  margin-top:25px;
+  flex-wrap:wrap;
+}
+
+.canton{
+  text-align:center;
+}
+
+.group{
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+  height:240px;
+}
+
+.smallbar{
+  width:38px;
+  border-radius:8px 8px 0 0;
+  position:relative;
+}
+
+.smallbar span{
+  position:absolute;
+  top:-22px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:.8rem;
+  font-weight:bold;
+}
+
+.y2025{
+  background:var(--ocre);
+}
+.y2026{
+  background:var(--terracota);
+}
+
+.bottom-buttons{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.data-btn{
+  padding:14px;
+  background:var(--terracota);
+  color:white;
+  border-radius:10px;
+  font-weight:bold;
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  z-index:9999;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.modal-content{
+  background:var(--crema);
+  max-width:650px;
+  width:100%;
+  border-radius:16px;
+  padding:25px;
+  position:relative;
+  animation:fadeIn .3s ease;
+}
+
+.close-btn{
+  position:absolute;
+  right:12px;
+  top:10px;
+  font-size:24px;
+  background:none;
+  color:var(--terracota);
+}
+
+.credit{
+  text-align:center;
+  padding:20px;
+  font-weight:bold;
+  border-top:3px solid var(--terracota);
+}
+
+@keyframes fadeIn{
+  from{
+    transform:translateY(20px);
+    opacity:0;
+  }
+  to{
+    transform:translateY(0);
+    opacity:1;
+  }
+}
+
+@media(max-width:768px){
+
+  .icons-row{
+    grid-template-columns:1fr;
+  }
+
+  .chart-bars{
+    gap:25px;
+  }
+
+  .bottom-buttons{
+    grid-template-columns:1fr;
+  }
+
+  .inf-header h1{
+    font-size:1.8rem;
+  }
+}
+</style>
+
+<div class="inf-header">
+  <h1>Imbabura en cifras</h1>
+  <p>Siniestralidad vial | Enero–octubre de 2025 y 2026</p>
+</div>
+
+<section class="section">
+
+  <h2>Peatones: las víctimas en aumento</h2>
+
+  <div class="highlight">+62,5 %</div>
+
+  <div class="chart-bars">
+    <div class="bar-group">
+      <div class="bar bar2025">
+        <span>16</span>
+      </div>
+      <strong>2025</strong>
+    </div>
+
+    <div class="bar-group">
+      <div class="bar bar2026">
+        <span>26</span>
+      </div>
+      <strong>2026</strong>
+    </div>
+  </div>
+
+  <div style="text-align:center">
+    <button class="plus-btn" onclick="togglePeatones()">+</button>
+  </div>
+
+  <div id="peatonesInfo" class="hidden-data">
+    Los peatones pasaron de representar el <strong>29,09 %</strong> del total de fallecidos en 2025 al <strong>47,27 %</strong> en 2026.
+  </div>
+
+</section>
+
+<section class="section">
+
+  <h2>Panorama general</h2>
+
+  <div class="icons-row">
+
+    <button class="icon-btn" onclick="toggleCompare('c1')">
+      <div class="icon">🚗</div>
+      <div class="big-number">312</div>
+      <div>Siniestros<br>(+7,96 %)</div>
+      <div class="compare" id="c1">
+        2025: 289 siniestros
+      </div>
+    </button>
+
+    <button class="icon-btn" onclick="toggleCompare('c2')">
+      <div class="icon">👤</div>
+      <div class="big-number">55</div>
+      <div>Fallecidos</div>
+      <div class="compare" id="c2">
+        2025: 55 fallecidos
+      </div>
+    </button>
+
+    <button class="icon-btn" onclick="toggleCompare('c3')">
+      <div class="icon">✚</div>
+      <div class="big-number">266</div>
+      <div>Lesionados<br>(−0,75 %)</div>
+      <div class="compare" id="c3">
+        2025: 268 lesionados
+      </div>
+    </button>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <h2>¿Dónde ocurren más siniestros?</h2>
+
+  <div class="canton-chart">
+
+    <div class="canton">
+      <div class="group">
+        <div class="smallbar y2025" style="height:197px">
+          <span>197</span>
+        </div>
+
+        <div class="smallbar y2026" style="height:183px">
+          <span>183</span>
+        </div>
+      </div>
+      <strong>Ibarra</strong>
+    </div>
+
+    <div class="canton">
+      <div class="group">
+        <div class="smallbar y2025" style="height:44px">
+          <span>44</span>
+        </div>
+
+        <div class="smallbar y2026" style="height:62px">
+          <span>62</span>
+        </div>
+      </div>
+      <strong>Otavalo</strong>
+    </div>
+
+    <div class="canton">
+      <div class="group">
+        <div class="smallbar y2025" style="height:23px">
+          <span>23</span>
+        </div>
+
+        <div class="smallbar y2026" style="height:34px">
+          <span>34</span>
+        </div>
+      </div>
+      <strong>Antonio Ante</strong>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;margin-top:15px;font-size:.9rem;">
+    <span style="color:#D99A54;font-weight:bold;">■ 2025</span>
+    &nbsp;&nbsp;
+    <span style="color:#B85C38;font-weight:bold;">■ 2026</span>
+  </div>
+
+</section>
+
+<section class="section">
+
+  <h2>Explora más datos</h2>
+
+  <div class="bottom-buttons">
+
+    <button class="data-btn" onclick="openModal('m1')">Horarios</button>
+    <button class="data-btn" onclick="openModal('m2')">Vehículos</button>
+    <button class="data-btn" onclick="openModal('m3')">Comparación nacional</button>
+    <button class="data-btn" onclick="openModal('m4')">Fuente</button>
+
+  </div>
+
+</section>
+
+<div class="credit">
+  Elaboración: Valeria K. Caicedo O. | Fuente: Agencia Nacional de Tránsito (ANT)
+</div>
+<!-- MODALES -->
+
+<div class="modal" id="m1">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('m1')">×</button>
+    <h3>Horarios</h3>
+    <p>Enero fue el mes crítico en ambos años.</p>
+    <p>En 2025 predominó la franja de 12:00 a 14:59.</p>
+    <p>En 2026, las franjas de 12:00 a 14:59 y de 18:00 a 20:59 registraron 55 siniestros cada una.</p>
+  </div>
+</div>
+
+<div class="modal" id="m2">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('m2')">×</button>
+    <h3>Vehículos</h3>
+    <p>Automóviles: de 186 a 160.</p>
+    <p>Motocicletas: de 104 a 128.</p>
+  </div>
+</div>
+
+<div class="modal" id="m3">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('m3')">×</button>
+    <h3>Comparación nacional</h3>
+    <p>Los siniestros aumentaron un 7,96 % en Imbabura frente al 16 % nacional.</p>
+    <p>La letalidad en 2026 fue de 17,63 fallecidos por cada 100 siniestros en Imbabura y 10,88 en Ecuador.</p>
+  </div>
+</div>
+
+<div class="modal" id="m4">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('m4')">×</button>
+    <h3>Fuente</h3>
+    <p>Agencia Nacional de Tránsito (ANT).</p>
+    <p>Enero–octubre de 2025 y 2026.</p>
+    <p>
+      https://www.ant.gob.ec/estadisticas/
+    </p>
+  </div>
+</div>
+
+<script>
+function togglePeatones(){
+  const el=document.getElementById('peatonesInfo');
+  el.style.display=el.style.display==='block' ? 'none' : 'block';
+}
+
+function toggleCompare(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==='block' ? 'none' : 'block';
+}
+
+function openModal(id){
+  document.getElementById(id).style.display='flex';
+}
+
+function closeModal(id){
+  document.getElementById(id).style.display='none';
+}
+
+window.addEventListener('click',function(e){
+  document.querySelectorAll('.modal').forEach(m=>{
+    if(e.target===m){
+      m.style.display='none';
+    }
+  });
+});
+</script>
+</div>
